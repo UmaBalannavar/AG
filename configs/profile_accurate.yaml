@@ -1,0 +1,110 @@
+system:
+  language_priority: ["en", "hi"]
+  announce_interval_sec: 1.2
+  max_fps: 18
+  region: "india"
+
+camera:
+  source: 0
+  width: 960
+  height: 540
+  fps: 18
+
+models:
+  detector_path: "assets/models/yolov8l.pt"
+  detector_confidence: 0.18
+  detector_iou: 0.5
+  detector_imgsz: 960
+  detector_device: "cpu"
+  detector_max_det: 80
+  ocr_languages: ["en", "hi"]
+  # Use a quantized Vosk model to keep memory low.
+  asr_model_path: "assets/models/vosk-model-small-en-in-0.4"
+
+performance:
+  profile: "accurate" # eco | balanced | accurate
+  detection_interval_frames: 2
+  ocr_interval_sec: 2.5
+  assist_ocr_interval_sec: 4.0
+  speech_repeat_suppression_sec: 3.0
+  speak_on_change_only: false
+  nav_change_threshold_px: 90
+
+booster:
+  enabled: true
+  default_conf_threshold: 0.22
+  min_track_hits: 2
+  track_ttl_sec: 0.9
+  track_iou_match: 0.35
+  ema_alpha: 0.55
+  class_thresholds:
+    person: 0.25
+    car: 0.35
+    bus: 0.35
+    truck: 0.35
+    motorcycle: 0.30
+    bicycle: 0.25
+    traffic light: 0.20
+    stop sign: 0.20
+
+safety:
+  critical_classes:
+    - "car"
+    - "bus"
+    - "truck"
+    - "motorcycle"
+    - "bicycle"
+    - "person"
+    - "stairs"
+    - "pothole"
+    - "dog"
+  near_distance_threshold_m: 1.5
+  immediate_alert_cooldown_sec: 0.8
+
+navigation:
+  center_lane_ratio: 0.40
+  collision_zone_ratio: 0.30
+
+voice:
+  engine: "google_online" # google_online | vosk
+  speech_rate: 185
+  volume: 1.0
+  sample_rate: 16000
+  input_device: null
+  require_wake_word: false
+  enable_listener: false
+  debug_voice: false
+  command_cooldown_sec: 0.8
+  phrase_window_sec: 1.2
+  quick_window_sec: 0.6
+  wake_words: ["glasses", "sathi", "guide"]
+  commands:
+    - "read text"
+    - "where am i"
+    - "describe scene"
+    - "switch to assist mode"
+    - "switch to navigation mode"
+    - "switch to read mode"
+    - "switch to explore mode"
+    - "classify objects"
+    - "what color"
+    - "quiet mode"
+    - "normal mode"
+    - "repeat"
+    - "exit app"
+    - "help"
+    - "assist mode"
+    - "navigation mode"
+    - "read mode"
+    - "explore mode"
+    - "scan text"
+    - "what is around me"
+  command_aliases:
+    "pause guidance": "quiet mode"
+    "resume guidance": "normal mode"
+    "assist mode": "switch to assist mode"
+    "navigation mode": "switch to navigation mode"
+    "read mode": "switch to read mode"
+    "explore mode": "switch to explore mode"
+    "scan text": "read text"
+    "what is around me": "describe scene"
